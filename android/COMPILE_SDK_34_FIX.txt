@@ -1,0 +1,29 @@
+
+onnxruntime_v2 требует compileSdk 36 (в плагине уже 36).
+
+В android/app/build.gradle:
+  android {
+      compileSdk 36
+  }
+
+В КОНЕЦ android/build.gradle (на всякий случай для других плагинов):
+
+subprojects { sub ->
+    sub.afterEvaluate {
+        if (sub.plugins.hasPlugin("com.android.library") ||
+            sub.plugins.hasPlugin("com.android.application")) {
+            try {
+                sub.android {
+                    compileSdkVersion 36
+                }
+            } catch (Throwable ignored) {}
+        }
+    }
+}
+
+Пересборка:
+  flutter clean
+  flutter pub get
+  flutter build apk --release
+
+Установите Android SDK Platform 36 при запросе.

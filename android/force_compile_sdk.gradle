@@ -1,0 +1,21 @@
+// Скопируйте содержимое в КОНЕЦ android/build.gradle
+// (или: apply from: "force_compile_sdk.gradle" если положите рядом)
+
+subprojects { sub ->
+    sub.afterEvaluate {
+        if (sub.plugins.hasPlugin("com.android.library") ||
+                sub.plugins.hasPlugin("com.android.application")) {
+            try {
+                sub.android {
+                    if (it.hasProperty("compileSdkVersion")) {
+                        compileSdkVersion 35
+                    }
+                }
+            } catch (Throwable t) {
+                try {
+                    sub.android.compileSdk = 35
+                } catch (Throwable ignored) {}
+            }
+        }
+    }
+}
